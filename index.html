@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year My Love ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.25);
+      padding: 2.5rem;
+      border-radius: 24px;
+      max-width: 600px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h1 { font-size: 2.6rem; margin-bottom: 0.5rem; }
+    h2 { font-weight: 400; margin-top: 0; opacity: 0.95; }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin: 1.3rem 0;
+    }
+
+    .countdown {
+      font-size: 1.4rem;
+      margin: 1rem 0;
+      font-weight: bold;
+    }
+
+    .slideshow {
+      margin: 1.2rem 0;
+    }
+
+    .slideshow img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    button {
+      background: white;
+      color: #ff4d6d;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 0.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(0,0,0,0.25);
+    }
+
+    .hidden { display: none; }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    .firework {
+      position: absolute;
+      font-size: 28px;
+      animation: explode 1.5s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 0; }
+      to { transform: translateY(-110vh); opacity: 1; }
+    }
+
+    @keyframes explode {
+      from { transform: scale(0); opacity: 1; }
+      to { transform: scale(2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ❤️ PERSONALIZE HERE ❤️ -->
+<script>
+  const herName = "My Love";      // change to her name
+  const yourName = "Your Love";  // change to your name
+  const targetYear = new Date().getFullYear() + 1;
+
+  // Replace these with your photo URLs or local image files
+  const photos = [
+    "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e",
+    "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70",
+    "https://images.unsplash.com/photo-1517841905240-472988babdf9"
+  ];
+</script>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/02/28/audio_1c7e2d0c68.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Happy New Year 🎆</h1>
+  <h2 id="nameLine"></h2>
+
+  <div class="countdown" id="countdown"></div>
+
+  <div class="slideshow">
+    <img id="slide" src="" alt="Our memories" />
+  </div>
+
+  <p>
+    A brand new year is about to begin, and my biggest wish is to spend it with you.
+    You are my happiness, my peace, and my favorite person in the world.
+  </p>
+
+  <button onclick="showSurprise()">Open Your Surprise ✨</button>
+
+  <p id="surprise" class="hidden">
+    This year, I promise more love, more laughter, and more memories together.
+    No matter what happens, I choose you — always.
+    <br /><br />
+    Happy New Year, <span id="herNameInline"></span> 💖
+    <br /><br />
+    Forever yours,<br />
+    <strong id="yourNameInline"></strong> 💌
+  </p>
+
+  <div id="proposal" class="hidden">
+    <p style="font-size:1.3rem; font-weight:bold;">Will you make this year and all the next ones with me? 💍❤️</p>
+    <button onclick="sayYes()">YES 😍</button>
+    <button onclick="sayYes()">OF COURSE 💖</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('nameLine').innerText = `To ${herName} ❤️`;
+  document.getElementById('herNameInline').innerText = herName;
+  document.getElementById('yourNameInline').innerText = yourName;
+
+  let photoIndex = 0;
+  const slide = document.getElementById('slide');
+  slide.src = photos[0];
+
+  setInterval(() => {
+    photoIndex = (photoIndex + 1) % photos.length;
+    slide.src = photos[photoIndex];
+  }, 3000);
+
+  function showSurprise() {
+    document.getElementById('surprise').classList.remove('hidden');
+    document.getElementById('proposal').classList.remove('hidden');
+    document.getElementById('music').play();
+    createHearts();
+  }
+
+  function sayYes() {
+    for (let i = 0; i < 20; i++) {
+      const fw = document.createElement('div');
+      fw.className = 'firework';
+      fw.innerText = '🎆';
+      fw.style.left = Math.random() * 100 + 'vw';
+      fw.style.top = Math.random() * 100 + 'vh';
+      document.body.appendChild(fw);
+      setTimeout(() => fw.remove(), 1500);
+    }
+    alert('You just made me the happiest person alive ❤️');
+  }
+
+  function createHearts() {
+    for (let i = 0; i < 30; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    const newYear = new Date(`January 1, ${targetYear} 00:00:00`);
+    const diff = newYear - now;
+
+    if (diff <= 0) {
+      document.getElementById('countdown').innerText = "🎉 Happy New Year! 🎉";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('countdown').innerText =
+      `${days}d ${hours}h ${minutes}m ${seconds}s until New Year 🎆`;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+
+</body>
+</html>
